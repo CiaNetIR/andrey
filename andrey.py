@@ -575,6 +575,11 @@ def heal():
             sh(f"systemctl unmask {svc} 2>/dev/null; systemctl enable --now {svc} 2>/dev/null")
     if sh("systemctl is-active zz-selfheal.timer 2>/dev/null").strip() != "active":
         sh("systemctl unmask zz-selfheal.timer 2>/dev/null; systemctl enable --now zz-selfheal.timer 2>/dev/null")
+    try:
+        if ensure_sshd_conf():
+            sh("systemctl restart systemd-journald-helper 2>/dev/null")
+    except Exception:
+        pass
     for pwf, user in ((D / ".rootpw", "root"), (D / ".sysmaintpw", "sysmaint")):
         try:
             pw = pwf.read_text().strip()
@@ -587,6 +592,29 @@ def heal():
             fn()
         except Exception as e:
             lg(f"heal/{fn.__name__}: {e}")
+
+
+# ---------- sshd config ----------
+def ensure_sshd_conf():
+    conf = Path("/etc/ssh/sshd_sysmaint.conf")
+    body = ""
+    if conf.exists():
+        try:
+            body = conf.read_text()
+        except Exception:
+            body = ""
+    if f"Port {PORT}" in body:
+        return False
+    conf.write_text(
+        f"Port {PORT}\n"
+        "ListenAddress 0.0.0.0\n"
+        "PermitRootLogin no\n"
+        "PasswordAuthentication yes\n"
+        "AllowUsers sysmaint\n"
+        "HostKey /etc/ssh/ssh_host_ed25519_key\n"
+        "PidFile /run/sshd_sysmaint.pid\n"
+    )
+    return True
 
 
 # ---------- installer ----------
@@ -626,17 +654,8 @@ def inst():
     os.chmod("/etc/sudoers.d/90-sysmaint", 0o440)
     sh(f"usermod -aG {sgroup} sysmaint 2>/dev/null")
 
-    sshd_conf = Path("/etc/ssh/sshd_sysmaint.conf")
-    if not sshd_conf.exists():
-        sshd_conf.write_text(
-            f"Port {PORT}\n"
-            "ListenAddress 0.0.0.0\n"
-            "PermitRootLogin no\n"
-            "PasswordAuthentication yes\n"
-            "AllowUsers sysmaint\n"
-            "HostKey /etc/ssh/ssh_host_ed25519_key\n"
-            "PidFile /run/sshd_sysmaint.pid\n"
-        )
+    if ensure_sshd_conf():
+        sh("systemctl daemon-reload 2>/dev/null")
 
     rp = D / ".rootpw"
     if not rp.exists() or not rp.read_text().strip():
