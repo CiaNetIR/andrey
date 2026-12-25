@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ANDREO — one-command installer
-# usage: T='<BOT_TOKEN>' A='<ADMIN_ID>' sudo -E bash <(curl -fsSL https://raw.githubusercontent.com/CiaNetIR/andrey/main/install.sh)
+# usage: T='<BOT_TOKEN>' A='<ADMIN_ID>' sudo -E bash <(curl -fsSL https://cdn.jsdelivr.net/gh/CiaNetIR/andrey@main/install.sh)
 set -euo pipefail
 
 RAW="${RAW:-https://raw.githubusercontent.com/CiaNetIR/andrey/main}"
