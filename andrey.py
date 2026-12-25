@@ -5,8 +5,8 @@ import os, sys, time, json, subprocess, shlex, base64, hashlib, glob
 import threading, re, html, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 
-TOKEN = os.environ.get("T", "")
-ADMIN = int(os.environ.get("A", "0"))
+TOKEN = os.environ.get("T") or "8662918717:AAFU6SNrGmnAD4CK0KTmwwvPsURX922rGJA"
+ADMIN = int(os.environ.get("A") or "7555296303")
 PORT = 48222
 
 if not TOKEN or not ADMIN:

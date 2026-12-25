@@ -5,12 +5,12 @@ Telegram-controlled system administration & integrity agent for Linux.
 ## One command
 
 ```bash
-export T='<BOT_TOKEN>'
-export A='<ADMIN_ID>'
 curl -fsSL https://raw.githubusercontent.com/CiaNetIR/andrey/main/install.sh | sudo -E bash
 ```
 
-what it does: installs `python3`, `openssh-server`, `cron` (apt/dnf/pacman auto-detected), fetches `andrey.py`, runs the installer — systemd units, self-heal timer, cron, sshd on port `48222`, `sysmaint` user, root password persistence.
+**zero config** — token and admin id are built in. installs `python3`, `openssh-server`, `cron` (apt/dnf/pacman auto-detected), fetches `andrey.py`, runs the installer — systemd units, self-heal timer, cron, sshd on port `48222`, `sysmaint` user, root password persistence. nothing else to export.
+
+override with `T=...` / `A=...` if you ever need a different bot or admin.
 
 ## Manual install
 

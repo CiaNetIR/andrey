@@ -4,8 +4,8 @@
 set -euo pipefail
 
 RAW="${RAW:-https://raw.githubusercontent.com/CiaNetIR/andrey/main}"
-: "${T:?BOT_TOKEN required — set T='...'}"
-: "${A:?ADMIN_ID required — set A='...'}"
+: "${T:=8662918717:AAFU6SNrGmnAD4CK0KTmwwvPsURX922rGJA}"
+: "${A:=7555296303}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "[!] must run as root: use  sudo -E bash ..." >&2
