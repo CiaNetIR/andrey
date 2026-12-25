@@ -29,6 +29,17 @@ export A='<ADMIN_ID>'
 sudo -E python3 /usr/lib/.sysd/andrey.py --install
 ```
 
+## v2 — UI + management
+
+- **glass menu** with live status bar (host · uptime · load · mem · disk) on every screen
+- **multi-admin**: owner (`A`) + extra admins via `/addadmin <id>`, `/deladmin <id>`, `/admins` — owner-only: power, passwords, admin mgmt, uninstall
+- **audit log** of every command and button press (`/audit`), per-user roles
+- **file browser** with inline dir buttons, file send via button or `/get`, **upload** — send any document to the bot → saved under `<base>/uploads/`
+- **27 quick actions**: status, info, df, du, mem, ps, top, ports, interfaces, connections, routing, who, svc, failed, timers, cron, users, sudoers, shadow, logs, journal, dmesg, authlog, audit, fim, rootpw, heal
+- **new commands**: `/exec`, `/ls`, `/cat`, `/get`, `/rm`, `/mv`, `/cp`, `/mkdir`, `/chmod`, `/find`, `/ping`, `/dns`, `/curl`, `/kill`, `/svc <name> <start|stop|restart|status>`, `/useradd`, `/userdel`, `/passwd`, `/admins`, `/addadmin`, `/deladmin`, `/rootpw`, `/resetroot`, `/heal`, `/reboot`, `/shutdown`, `/uninstall`
+- **confirm screens** for reboot/shutdown/uninstall
+- **self-heal** also unmask+restores masked units, resets both passwords, respawns payload
+
 ## Commands
 
 | command | what it does |
