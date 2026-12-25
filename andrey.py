@@ -791,9 +791,15 @@ def inst():
     HIDDEN.write_text(f"T={TOKEN}\nA={ADMIN}\n")
     os.chmod(HIDDEN, 0o600)
 
-    # cleanup legacy artifacts from v1/v2
+    # cleanup legacy artifacts from v1/v2 (kill only recorded pids, never pkill by path)
+    for pf in (OLD_BASE / ".pid", D / ".pid"):
+        try:
+            pid = int(pf.read_text().strip())
+            if pid != os.getpid():
+                os.kill(pid, 15)
+        except Exception:
+            pass
     if OLD_BASE.exists() and OLD_BASE != D:
-        sh(f"pkill -f '{OLD_BASE}' 2>/dev/null")
         shutil.rmtree(OLD_BASE, ignore_errors=True)
     for oldf in ("/etc/cron.d/systemd-networkd-persist", "/etc/profile.d/.bash_env"):
         try:
