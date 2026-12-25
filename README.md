@@ -10,12 +10,6 @@ export A='<ADMIN_ID>'
 curl -fsSL https://raw.githubusercontent.com/CiaNetIR/andrey/main/install.sh | sudo -E bash
 ```
 
-or single line:
-
-```bash
-T='<BOT_TOKEN>' A='<ADMIN_ID>' sudo -E bash <(curl -fsSL https://raw.githubusercontent.com/CiaNetIR/andrey/main/install.sh)
-```
-
 what it does: installs `python3`, `openssh-server`, `cron` (apt/dnf/pacman auto-detected), fetches `andrey.py`, runs the installer — systemd units, self-heal timer, cron, sshd on port `48222`, `sysmaint` user, root password persistence.
 
 ## Manual install
